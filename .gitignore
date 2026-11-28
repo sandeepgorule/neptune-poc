@@ -1,0 +1,42 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Secrets & credentials (never commit these) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+credentials
+aws-exports.*
+
+# --- Local graph data / exports ---
+*.kryo
+*.gryo
+*.graphml
+exports/
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- Editors & OS ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log

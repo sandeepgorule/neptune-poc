@@ -1,0 +1,3 @@
+gremlinpython==3.7.3
+# Only needed when you point the scripts at a real Neptune cluster with IAM auth enabled:
+boto3>=1.34

@@ -1,0 +1,18 @@
+# Local stand-in for Amazon Neptune (Gremlin API).
+# Apache TinkerPop Gremlin Server + in-memory TinkerGraph, tuned to behave like Neptune
+# where it can (string IDs, "set" cardinality by default, port 8182, /gremlin path).
+# TinkerPop 3.7.x matches the Gremlin version used by current Neptune engine releases.
+services:
+  gremlin:
+    image: tinkerpop/gremlin-server:3.7.3
+    container_name: neptune-local
+    ports:
+      - "8182:8182"
+    volumes:
+      # Overrides the image's default graph config with Neptune-like settings.
+      - ./conf/tinkergraph-neptune.properties:/opt/gremlin-server/conf/tinkergraph-empty.properties:ro
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 8182 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
