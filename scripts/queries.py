@@ -43,6 +43,10 @@ def main():
              "g.V('TPA').elementMap()",
              g.V("TPA").element_map().next())
 
+        show("Fetch BOM with all properties",
+                     "g.V('BOM').elementMap()",
+                     g.V("BOM").element_map().next())
+
         # 3. Property filters
         show("Airports with 5+ runways",
              "g.V().hasLabel('airport').has('runways', gte(5)).values('code')",

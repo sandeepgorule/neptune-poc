@@ -9,7 +9,7 @@ Neptune CSV header format:
   vertices: ~id, ~label, <name>:<Type>[(single|set)], ...
   edges:    ~id, ~from, ~to, ~label, <name>:<Type>, ...
 
-Usage:  python scripts/load_csv.py [--reset]
+Usage:  python scripts/load_csv.py [--reset] [--data DIR]   (DIR defaults to data/)
 """
 import csv
 import sys
@@ -91,9 +91,12 @@ def main():
         if "--reset" in sys.argv:
             g.V().drop().iterate()
             print("Dropped existing graph.")
+        data = DATA
+        if "--data" in sys.argv:  # e.g. --data data/banking
+            data = Path(sys.argv[sys.argv.index("--data") + 1]).resolve()
         t0 = time.perf_counter()
-        nv = load_vertices(g, DATA / "vertices.csv")
-        ne = load_edges(g, DATA / "edges.csv")
+        nv = load_vertices(g, data / "vertices.csv")
+        ne = load_edges(g, data / "edges.csv")
         dt = time.perf_counter() - t0
         print(f"Upserted {nv} vertices and {ne} edges in {dt:.2f}s")
         print("Graph now has", g.V().count().next(), "vertices and", g.E().count().next(), "edges")

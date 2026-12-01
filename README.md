@@ -84,6 +84,31 @@ upload them to S3 and call the loader API instead of running `load_csv.py`.
 12. **The set-cardinality gotcha** and how `property(single, ...)` fixes it
 13. Write, read, and delete inside one session
 
+## Banking sample: customers, accounts, cards (`data/banking`)
+
+```bash
+python scripts/load_csv.py --reset --data data/banking
+python scripts/banking_queries.py
+```
+
+```
+(Customer)-[ROLE {status, since, until}]->(Account {category})
+(Account)-[HAS_CARD]->(Card)<-[CARDHOLDER_OF]-(Customer)     (Card)-[REPLACES]->(Card)
+(Account)-[REPAYS_FROM | SECURED_BY]->(Account)
+```
+
+| Category | Meaning | Allowed roles besides `PRIMARY_HOLDER_OF` |
+|---|---|---|
+| `CRD` | Credit card | `SUPP_HOLDER_OF` |
+| `LON` | Loan | `CO_BORROWER_OF`, `GUARANTOR_OF` |
+| `MTG` | Mortgage / home loan | `CO_BORROWER_OF`, `GUARANTOR_OF` |
+| `CSA` | Current / savings | `JOINT_HOLDER_OF`, `NOMINEE_OF` |
+| `TDA` | Term deposit | `JOINT_HOLDER_OF`, `NOMINEE_OF` |
+
+Closed relationships keep their edge with `status='closed'` and `until`, so queries filter on `status='active'`.
+`banking_queries.py` ends with data-quality checks (one active primary per account, role allowed for
+category, cardholder is a party on the account) that should each print `(none)`.
+
 ## Graduating to real Neptune
 
 1. Create a Neptune cluster (Serverless is the easiest starting point) in a VPC. Neptune is **not reachable
@@ -114,4 +139,15 @@ data/vertices.csv, data/edges.csv     Neptune bulk-load format
 scripts/connection.py                 Local or Neptune (+ IAM SigV4) connection
 scripts/load_csv.py                   Neptune CSV -> mergeV/mergeE upserts, batched
 scripts/queries.py                    Guided query tour
+data/banking/*.csv                    Customer / account / card sample (Neptune bulk-load format)
+scripts/banking_queries.py            Relationship, exposure and data-quality queries on it
 ```
+
+
+## Sandeep comments
+# python3 -m venv .venv && source .venv/bin/activate
+# python scripts/load_csv.py --reset  
+# python scripts/queries.py
+
+# python scripts/load_csv.py --reset --data data/banking
+# python scripts/banking_queries.py 

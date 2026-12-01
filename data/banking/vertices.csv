@@ -1,0 +1,29 @@
+~id,~label,name:String(single),dob:String(single),segment:String(single),category:String(single),product:String(single),status:String(single),opened_on:String(single),currency:String(single),credit_limit:Long(single),sanctioned_amount:Long(single),outstanding:Long(single),balance:Long(single),card_type:String(single),last4:String(single)
+cust:A,Customer,Anita Rao,1982-04-11,PREMIUM,,,active,,,,,,,,
+cust:B,Customer,Bharat Rao,1980-09-02,PREMIUM,,,active,,,,,,,,
+cust:C,Customer,Chitra Mehta,1975-01-23,PRIVATE,,,active,,,,,,,,
+cust:D,Customer,Dev Mehta,2003-06-15,MASS,,,active,,,,,,,,
+cust:E,Customer,Esha Kapoor,1968-12-30,PRIVATE,,,active,,,,,,,,
+cust:F,Customer,Farhan Ali,1990-03-08,MASS,,,active,,,,,,,,
+acct:CRD-1001,Account,,,,CRD,Platinum Card,active,2019-05-01,INR,500000,,42000,,,
+acct:CRD-1002,Account,,,,CRD,Gold Card,active,2021-02-10,INR,300000,,15000,,,
+acct:CRD-1003,Account,,,,CRD,Signature Card,active,2016-08-20,INR,800000,,120000,,,
+acct:CRD-1004,Account,,,,CRD,Classic Card,closed,2015-01-05,INR,200000,,0,,,
+acct:LON-2001,Account,,,,LON,Personal Loan,active,2023-07-01,INR,,1000000,650000,,,
+acct:LON-2002,Account,,,,LON,Loan Against Deposit,active,2024-03-15,INR,,800000,500000,,,
+acct:MTG-3001,Account,,,,MTG,Home Loan,active,2020-11-01,INR,,6000000,4200000,,,
+acct:CSA-4001,Account,,,,CSA,Savings Account,active,2012-04-01,INR,,,,350000,,
+acct:CSA-4002,Account,,,,CSA,Current Account,active,2014-09-12,INR,,,,900000,,
+acct:CSA-4003,Account,,,,CSA,Savings Account,active,2022-01-20,INR,,,,60000,,
+acct:TDA-5001,Account,,,,TDA,Fixed Deposit 12M,active,2024-03-01,INR,,,,1000000,,
+card:1001-01,Card,,,,,,active,,,,,,,basic,4411
+card:1001-02,Card,,,,,,active,,,,,,,supp,4412
+card:1002-01,Card,,,,,,active,,,,,,,basic,5521
+card:1003-01,Card,,,,,,closed,,,,,,,basic,6631
+card:1003-04,Card,,,,,,active,,,,,,,basic,6634
+card:1003-02,Card,,,,,,active,,,,,,,supp,6632
+card:1003-03,Card,,,,,,active,,,,,,,supp,6633
+card:1004-01,Card,,,,,,closed,,,,,,,basic,7741
+card:4001-01,Card,,,,,,active,,,,,,,debit,8801
+card:4001-02,Card,,,,,,active,,,,,,,debit,8802
+card:4002-01,Card,,,,,,active,,,,,,,debit,8901
